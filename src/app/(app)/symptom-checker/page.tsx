@@ -9,20 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Bot, Sparkles, AlertTriangle } from 'lucide-react';
-
-// This server action is defined in a separate file as a best practice
-async function getDiagnosisAction(symptoms: string) {
-    'use server';
-    // Dynamically import the server-only function
-    const { symptomChecker } = await import('@/ai/flows/ai-symptom-checker');
-    try {
-        const result = await symptomChecker(symptoms);
-        return { diagnosis: result.diagnosis, error: null };
-    } catch (e) {
-        console.error(e);
-        return { diagnosis: null, error: 'An error occurred while checking symptoms.' };
-    }
-}
+import { getDiagnosisAction } from './actions';
 
 const formSchema = z.object({
   symptoms: z.string().min(10, { message: "Please describe your symptoms in at least 10 characters." }),
