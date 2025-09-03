@@ -44,7 +44,7 @@ export const mockClinics: Clinic[] = [
 ];
 
 export const mockUsers: User[] = [
-    { id: 'user-1', name: 'John Doe', email: 'john@example.com' },
+    { id: 'user-1', name: 'Hanz Christian Angelo', email: 'hanz@example.com' },
 ];
 
 export const mockAppointments: Appointment[] = [];

@@ -12,7 +12,7 @@ import { Stethoscope } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("john@example.com"); // Pre-fill for demo
+  const [email, setEmail] = useState("hanz@example.com"); // Pre-fill for demo
   const { login } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
