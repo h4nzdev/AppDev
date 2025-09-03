@@ -4,12 +4,14 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Bot, Sparkles, AlertTriangle } from 'lucide-react';
+import { Bot, Sparkles, AlertTriangle, Share2 } from 'lucide-react';
 import { getDiagnosisAction } from './actions';
+import { useToast } from '@/hooks/use-toast';
+
 
 const formSchema = z.object({
   symptoms: z.string().min(10, { message: "Please describe your symptoms in at least 10 characters." }),
@@ -19,6 +21,8 @@ export default function SymptomCheckerPage() {
   const [result, setResult] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -37,6 +41,24 @@ export default function SymptomCheckerPage() {
     }
     setIsLoading(false);
   }
+
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'AI Symptom Checker Result',
+          text: `Here's a potential diagnosis from the AI Symptom Checker: ${result}`,
+          url: window.location.href,
+        });
+        toast({ title: 'Shared successfully!' });
+      } catch (error) {
+        toast({ title: 'Error sharing', description: 'Could not share the result.', variant: 'destructive' });
+      }
+    } else {
+        navigator.clipboard.writeText(window.location.href);
+        toast({ title: 'Link Copied!', description: 'URL copied to clipboard.' });
+    }
+  };
 
   return (
     <div className="space-y-8">
@@ -108,6 +130,12 @@ export default function SymptomCheckerPage() {
                 </p>
             </div>
           </CardContent>
+           <CardFooter>
+            <Button variant="outline" onClick={handleShare}>
+              <Share2 className="mr-2 h-4 w-4" />
+              Share Result
+            </Button>
+          </CardFooter>
         </Card>
       )}
 
